@@ -16,6 +16,9 @@ logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO").upper(),
 )
 logger = logging.getLogger("tweetfetch")
+# Telegram API URLs contain the bot token, so suppress HTTP client request-URL logs.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 MAX_UPLOAD_BYTES = 49 * 1024 * 1024
